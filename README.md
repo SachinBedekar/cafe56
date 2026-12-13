@@ -8,8 +8,8 @@ Designed and built by The White Chalk Media.
 
 | Version | Folder | Live link (once Pages is on) |
 |---|---|---|
-| Cinematic (dark plum, full-screen video) | `/` | https://sachinbedekar.github.io/cafe56/ |
-| Steps edition (light cream, story viewer, phone bottom bar) | `/steps/` | https://sachinbedekar.github.io/cafe56/steps/ |
+| Steps edition, main site (light cream, story viewer, phone bottom bar) | `/` | https://sachinbedekar.github.io/cafe56/ |
+| Cinematic (dark plum, full-screen video) | `/cinematic/` | https://sachinbedekar.github.io/cafe56/cinematic/ |
 
 Both share the photos in `img/` and the clips in `vid/`.
 
@@ -33,8 +33,9 @@ Every video plays by itself, muted and looping, starting with the opening banner
 ## Files
 
 ```
-index.html        cinematic version (HTML, CSS and JavaScript in one file)
-steps/index.html  Steps edition
+index.html            main site, Steps edition (HTML, CSS and JavaScript in one file)
+cinematic/index.html  cinematic version
+steps/index.html      redirect from the old /steps/ link
 img/           product, interior and location photos
 vid/           video clips and their poster frames
 ```
