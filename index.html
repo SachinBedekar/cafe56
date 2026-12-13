@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cafe 56 Bristol</title>
-<meta name="claude:search" content="Concept website for Cafe 56, an independent bakery and matcha bar on Colston Street, Bristol. A latte pour plays inside giant 56 numerals, a tap-through Today at 56 story, a build-your-matcha drink mixer, a celebration cake builder, a tabbed menu, an order-ahead bag, Instagram reviews, a matcha stamp card and a walk down Christmas Steps to nearby sights. Cream paper, deep plum and matcha green, with a phone-style bottom bar on mobile.">
+<meta name="claude:search" content="Concept website for Cafe 56, an independent bakery and matcha bar on Colston Street, Bristol. A latte pour plays inside giant 56 numerals, a tap-through Today at 56 story, an animated build-your-matcha drink stage, a reel of three video clips, a celebration cake builder, a tabbed menu, an order-ahead bag, Instagram reviews, a matcha stamp card and a walk down Christmas Steps to nearby sights. Cream paper, deep plum and matcha green, with a phone-style bottom bar on mobile.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Figtree:wght@400;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -80,7 +80,7 @@ body{padding-bottom:84px}}
 @media(max-width:760px){#top{height:auto}.hs{position:relative;height:92svh}.mask b{font-size:min(80vw,56svh)}.mask{place-items:start center;padding-top:20svh}.late{display:none}}
 </style>
 <header id="top"><div class="hs">
-<video id="hv" src="vid/latte.mp4" poster="vid/latte-poster.jpg" autoplay muted loop playsinline aria-label="Slow motion latte pour"></video>
+<video id="hv" class="av" src="vid/latte.mp4" poster="vid/latte-poster.jpg" autoplay muted loop playsinline aria-label="Slow motion latte pour"></video>
 <div class="mask" id="mask" aria-hidden="true"><b>56</b></div>
 <div class="hcap" id="hcap"><div><h1>CAFE 56</h1><p>Bakery and matcha bar at the top of Christmas Steps, Bristol. Everything baked by hand, every morning.</p><div class="hb"><a class="btn f" href="#menu">Order ahead</a><a class="btn" href="#today">See today</a></div></div><p class="k">56 Colston Street, BS1 5AZ</p></div>
 <div class="late" id="late"><h2>Climb the Steps for this</h2><div class="cta"><a class="btn" href="#today">See today</a><a class="btn g" href="#cake">Order a cake</a></div></div>
@@ -127,7 +127,31 @@ body{padding-bottom:84px}}
 </div></section>
 
 <style>
-#why{background:var(--cr)}
+#reel{background:var(--cr)}
+.rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.rh p{max-width:30em;margin:0;color:var(--mu)}
+.reel{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:16px}
+.clip{position:relative;border-radius:24px;overflow:hidden;background:#000 center/cover;aspect-ratio:16/10;margin:0;cursor:pointer;box-shadow:0 30px 60px -34px #2c0a26aa}
+.clip:first-child{grid-row:span 2;aspect-ratio:auto;min-height:420px}
+.clip video{width:100%;height:100%;object-fit:cover;transition:transform 1.4s}
+.clip:hover video{transform:scale(1.06)}
+.clip figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 22px 18px;background:linear-gradient(transparent,#000c);color:#fff}
+.clip b{display:block;font:800 clamp(22px,2.4vw,30px) Cinzel,serif}
+.clip span{font-size:15px;color:#eee}
+.clip .no{position:absolute;top:14px;left:18px;font:600 26px Caveat,cursive;color:#d9ef9f}
+@media(max-width:760px){.reel{grid-template-columns:1fr}.clip:first-child{grid-row:auto;min-height:0;aspect-ratio:16/11}}
+</style>
+<section id="reel" class="band"><div class="wrap">
+<div class="rh"><div><p class="k">Made in front of you</p><h2>Three rituals, every day</h2></div><p>Every cup and every slice starts behind our counter. No shortcuts, no reheated bakes, just the morning's work.</p></div>
+<div class="reel">
+<figure class="clip" style="background-image:url(vid/whisk-poster.jpg)"><video class="av" src="vid/whisk.mp4" poster="vid/whisk-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Matcha being whisked"></video><span class="no">The whisk</span><figcaption><b>Hand-whisked matcha</b><span>Whisked to a fine foam, cup by cup. A local creator who tried 55+ Bristol matchas put ours in their top five.</span></figcaption></figure>
+<figure class="clip" style="background-image:url(vid/latte-poster.jpg)"><video class="av" src="vid/latte.mp4" poster="vid/latte-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Milk poured into espresso"></video><span class="no">The pour</span><figcaption><b>Proper coffee</b><span>Silky flat whites and lattes, poured slow.</span></figcaption></figure>
+<figure class="clip" style="background-image:url(vid/cake-poster.jpg)"><video class="av" src="vid/cake.mp4" poster="vid/cake-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Matcha Basque cheesecake being sliced"></video><span class="no">The slice</span><figcaption><b>Matcha Basque cheesecake</b><span>Burnt on top, barely set in the middle.</span></figcaption></figure>
+</div>
+</div></section>
+
+<style>
+#why{background:var(--pa)}
 .wh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:clamp(30px,4vw,54px)}
 .wh p{max-width:28em;margin:0;color:var(--mu)}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
@@ -190,39 +214,62 @@ body{padding-bottom:84px}}
 </div></section>
 
 <style>
-#matcha{background:#e3ead5}
-.mx{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:center}
-.glass{position:relative;width:min(300px,70vw);aspect-ratio:3/4.4;margin:0 auto}
-.gl{position:absolute;inset:0;clip-path:polygon(6% 0,94% 0,84% 100%,16% 100%);background:#ffffff55;border-radius:0 0 20px 20px;overflow:hidden;box-shadow:inset 0 0 0 3px #ffffffaa}
-.lay{position:absolute;left:0;right:0;bottom:0;transition:height .6s cubic-bezier(.3,.8,.2,1),background .6s}
-#lsy{z-index:1}#lmk{z-index:2}#lmt{z-index:3}
-#lmt{background:linear-gradient(180deg,#6f9a2c,#8fb14a);bottom:auto;top:12%}
-.ice{position:absolute;width:26%;aspect-ratio:1;border-radius:10px;background:#ffffffaa;box-shadow:inset 0 0 0 2px #fff;z-index:4;transition:opacity .4s,transform .6s}
-.foam{position:absolute;left:0;right:0;top:12%;height:9%;background:#f3f1e6;z-index:5;transition:opacity .4s}
-.shine{position:absolute;top:4%;bottom:6%;left:14%;width:7%;background:linear-gradient(#fff9,#fff2);border-radius:9px;z-index:6}
-.straw{position:absolute;width:5%;height:62%;right:28%;top:-14%;background:var(--pl);border-radius:6px;transform:rotate(8deg);z-index:0;transition:opacity .4s}
-.gsh{position:absolute;left:10%;right:10%;bottom:-4%;height:7%;background:radial-gradient(closest-side,#3f5a1755,transparent)}
-.rows{display:grid;gap:18px}
-.rows label{display:block;font-weight:800;margin-bottom:8px}
-.order{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;padding:18px 20px;border-radius:18px;background:#fff9}
-.order b{font:800 22px Cinzel,serif}
-.order span{font:800 28px Cinzel,serif;color:var(--md)}
-@media(max-width:860px){.mx{grid-template-columns:1fr}}
+#matcha{position:relative;background:radial-gradient(120% 90% at 18% 35%,#2e4716 0%,#152309 55%,#0b1305 100%);color:#f1eedf;overflow:hidden}
+#matcha .k{color:#c9e39f}
+#matcha h2{color:#fff}
+#matcha .lead{color:#d5dcc4;margin-top:0;max-width:34em}
+.mx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,5vw,80px);align-items:center}
+.stage{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:4/5;background:#0b1305;box-shadow:0 60px 100px -50px #000,inset 0 0 0 1px #ffffff1c}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 55%,#0b130533,#0b1305f0 88%);z-index:1}
+.spot{position:absolute;left:50%;bottom:5%;width:66%;height:12%;transform:translateX(-50%);background:radial-gradient(closest-side,#d9ef9f40,transparent);z-index:2}
+#drink{position:absolute;inset:8% 14% 5%;z-index:3}
+#drink svg{width:100%;height:100%;overflow:visible;display:block}
+.chipx{position:absolute;z-index:4;padding:7px 13px;border-radius:999px;background:#0b1305b3;border:1px solid #ffffff2a;font-size:13px;font-weight:700;color:#e9f2d3;backdrop-filter:blur(6px)}
+.chipx.a{left:16px;top:16px}.chipx.b{right:16px;bottom:16px}
+.dust{position:absolute;inset:0;z-index:2;pointer-events:none}
+.dust i{position:absolute;bottom:10%;width:5px;height:5px;border-radius:50%;background:#b9d873;opacity:0;animation:dust 9s linear infinite}
+@keyframes dust{0%{transform:translateY(0);opacity:0}15%{opacity:.75}100%{transform:translateY(-330px) translateX(30px);opacity:0}}
+.liq{animation:rise 1.2s cubic-bezier(.25,.8,.25,1) both;transform-box:view-box}
+@keyframes rise{from{transform:translateY(330px)}to{transform:none}}
+.wv{animation:wave 3.2s linear infinite;transform-box:view-box}
+@keyframes wave{to{transform:translateX(-120px)}}
+.icb{animation:bob 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-7px) rotate(4deg)}}
+.stk{stroke-dasharray:420;animation:swirl 2.4s ease-out both}
+@keyframes swirl{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+.stm{animation:steam 3.4s ease-out infinite;transform-box:fill-box}
+@keyframes steam{0%{opacity:0;transform:translateY(12px)}35%{opacity:.75}100%{opacity:0;transform:translateY(-70px)}}
+.cupin{animation:cupin .9s cubic-bezier(.25,.8,.25,1) both;transform-box:view-box;transform-origin:50% 90%}
+@keyframes cupin{from{transform:scale(.85);opacity:.2}}
+.rows{display:grid;gap:20px;margin-top:22px}
+.rows .lb{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;margin-bottom:9px}
+.rows .lb small{font-weight:600;color:#b7c4a0}
+#matcha .opt button{background:#ffffff0f;border-color:#ffffff30;color:#f1eedf;display:inline-flex;align-items:center;gap:9px}
+#matcha .opt button[aria-pressed=true]{background:#f5eee3;border-color:#f5eee3;color:#2c0a26}
+.sw{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #0003,0 0 0 2px #ffffff40;flex:none}
+.mtr{display:inline-flex;gap:3px}.mtr b{width:7px;height:14px;border-radius:3px;background:currentColor;opacity:.25}.mtr b.on{opacity:1}
+.sum{margin-top:24px;padding:20px 22px;border-radius:22px;background:#f5eee3;color:#251020;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center;box-shadow:0 30px 60px -30px #000}
+.sum b{font:800 clamp(19px,2vw,23px)/1.15 Cinzel,serif}
+.sum .pr{font:800 30px Cinzel,serif;color:#3f5a17;text-align:right}
+.sum p{grid-column:1/-1;margin:0;color:#6d5866;font-size:14.5px}
+.sum .btn{grid-column:1/-1;justify-self:start;background:#5e1650;border-color:#5e1650;color:#fff}
+@media(max-width:860px){.mx{grid-template-columns:1fr}.stage{aspect-ratio:1/1}}
 </style>
 <section id="matcha" class="band"><div class="wrap mx">
-<div><div class="glass" id="glass" role="img" aria-label="Your matcha"><div class="straw" id="straw"></div><div class="gl"><div class="lay" id="lsy"></div><div class="lay" id="lmk"></div><div class="lay" id="lmt"></div><div class="foam" id="foam"></div><div id="ices"></div><div class="shine"></div></div><div class="gsh"></div></div></div>
+<div class="stage" id="stage2"><video class="av" src="vid/whisk.mp4" poster="vid/whisk-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="dust" id="dust"></div><div class="spot"></div><div id="drink" role="img" aria-label="Your matcha"></div><span class="chipx a">Whisked to order</span><span class="chipx b" id="mchip"></span></div>
 <div>
-<p class="k" style="color:var(--md)">The matcha bar</p>
+<p class="k">The matcha bar</p>
 <h2>Build your matcha</h2>
-<p style="color:var(--mu);margin-top:0">Pick how you like it and watch it pour. Then show this to us at the counter, or order ahead.</p>
+<p class="lead">Ceremonial matcha, whisked by hand for every cup. Choose how you like it and watch it pour, then add it to your bag for collection.</p>
 <div class="rows">
-<div><label>Served</label><div class="opt" data-k="t"><button aria-pressed="true">Iced</button><button>Hot</button></div></div>
-<div><label>Milk</label><div class="opt" data-k="m"><button aria-pressed="true">Oat</button><button>Whole</button><button>Coconut</button><button>Almond</button></div></div>
-<div><label>Flavour</label><div class="opt" data-k="f"><button aria-pressed="true">Classic</button><button>Strawberry</button><button>Vanilla</button><button>Salted caramel</button></div></div>
-<div><label>Strength</label><div class="opt" data-k="s"><button>Light</button><button aria-pressed="true">Regular</button><button>Double</button></div></div>
+<div><div class="lb">Served</div><div class="opt" data-k="t"><button aria-pressed="true"><span class="sw" style="background:linear-gradient(135deg,#e9f6ff,#9fc6d8)"></span>Iced</button><button><span class="sw" style="background:linear-gradient(135deg,#ffd9a8,#c96a3a)"></span>Hot</button></div></div>
+<div><div class="lb">Milk</div><div class="opt" data-k="m"><button aria-pressed="true"><span class="sw" style="background:#eadbbf"></span>Oat</button><button><span class="sw" style="background:#fbf8f1"></span>Whole</button><button><span class="sw" style="background:#f3f1ea"></span>Coconut</button><button><span class="sw" style="background:#e7d2b4"></span>Almond</button></div></div>
+<div><div class="lb">Flavour <small>+50p</small></div><div class="opt" data-k="f"><button aria-pressed="true"><span class="sw" style="background:#7fa23f"></span>Classic</button><button><span class="sw" style="background:#e0566e"></span>Strawberry</button><button><span class="sw" style="background:#f1dfb0"></span>Vanilla</button><button><span class="sw" style="background:#c7863f"></span>Salted caramel</button></div></div>
+<div><div class="lb">Strength</div><div class="opt" data-k="s"><button><span class="mtr"><b class="on"></b><b></b><b></b></span>Light</button><button aria-pressed="true"><span class="mtr"><b class="on"></b><b class="on"></b><b></b></span>Regular</button><button><span class="mtr"><b class="on"></b><b class="on"></b><b class="on"></b></span>Double</button></div></div>
 </div>
-<div class="order"><div><b id="mname"></b><br><span id="mprice"></span></div><button class="btn f" type="button" id="madd">Add to bag</button></div>
-<p class="note">Flavours and prices are samples for this concept.</p>
+<div class="sum"><b id="mname"></b><span class="pr" id="mprice"></span><p id="mdesc"></p><button class="btn" type="button" id="madd">Add to bag</button></div>
+<p class="note" style="color:#aab792">Flavours and prices are samples for this concept.</p>
 </div>
 </div></section>
 
@@ -382,34 +429,95 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function opts(el,cb){el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));cb()})}
 const val=el=>[...el.children].findIndex(x=>x.getAttribute('aria-pressed')==='true');
 
+/* video: every clip plays muted and looping while on screen, from the opening 56 down */
+const play=v=>{v.muted=true;v.defaultMuted=true;v.playsInline=true;if(v.readyState===0)v.load();const p=v.play();p&&p.catch(()=>{})};
+document.querySelectorAll('video').forEach(v=>{v.muted=true;v.setAttribute('muted','');v.setAttribute('playsinline','')});
+const vio=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;v._vis=en.isIntersecting;if(en.isIntersecting&&!reduce)play(v);else v.pause()}),{threshold:.05});
+document.querySelectorAll('video.av').forEach(v=>vio.observe(v));
+const wake=()=>{if(reduce)return;document.querySelectorAll('video.av').forEach(v=>{if(v._vis&&v.paused)play(v)});const sv=sls[si]&&sls[si].querySelector('video');if(sv&&seen&&sv.paused)play(sv)};
+['pointerdown','touchstart','keydown','scroll'].forEach(t=>addEventListener(t,wake,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+addEventListener('load',wake);setTimeout(wake,1500);
+document.querySelectorAll('.clip').forEach(c=>c.addEventListener('click',()=>{const v=c.querySelector('video');v.paused?play(v):v.pause()}));
+
 /* stories */
 const S=[['7:30','First loaves out','Glossy buns, scored sourdough and chocolate swirl bread, still warm.','img','img/bread.jpg'],['9:00','The whisk','Matcha whisked cup by cup. No powders from a machine.','vid','vid/whisk.mp4'],['11:00','Egg puffs are up','Flaky pastry, spiced egg masala. They go fast.','img','img/eggpuff.jpg'],['13:00','The counter is full','Red velvet, Ferrero Rocher, raspberry and pistachio, matcha Basque.','img','img/counter.jpg'],['15:00','The slice','Our matcha Basque, burnt on top and barely set in the middle.','vid','vid/cake.mp4'],['17:00','Golden hour on Colston Street','Last coffees by the window as the lamps come on.','img','img/storefront.jpg']];
-$('slides').innerHTML=S.map(([t,h,p,k,src],i)=>`<div class="sl" data-i="${i}">${k=='img'?`<img src="${src}" alt="${esc(h)}" draggable="false">`:`<video src="${src}" muted playsinline preload="metadata"></video>`}</div>`).join('');
+$('slides').innerHTML=S.map(([t,h,p,k,src],i)=>`<div class="sl" data-i="${i}">${k=='img'?`<img src="${src}" alt="${esc(h)}" draggable="false">`:`<video src="${src}" poster="${src.replace('.mp4','-poster.jpg')}" muted loop playsinline preload="auto"></video>`}</div>`).join('');
 $('bars').innerHTML=S.map(()=>'<i><b></b></i>').join('');
 $('tl').innerHTML=S.map(([t,h],i)=>`<li><button data-i="${i}"><b>${t}</b>${esc(h)}</button></li>`).join('');
-const sls=[...$('slides').children],bars=[...$('bars').children].map(x=>x.firstChild),tlb=[...$('tl').querySelectorAll('button')];
-let si=0,st=0,dur=6000,paused=false,seen=false;
-function show(i){si=(i+S.length)%S.length;st=performance.now();sls.forEach((s,j)=>{s.classList.toggle('on',j===si);const v=s.querySelector('video');if(v){if(j===si){v.currentTime=0;if(seen&&!reduce){const p=v.play();p&&p.catch(()=>{})}}else v.pause()}});bars.forEach((b,j)=>b.style.width=j<si?'100%':'0');tlb.forEach((b,j)=>b.setAttribute('aria-current',j===si));const [t,h,p,k]=S[si];$('cap').firstElementChild.textContent=h;$('cap').lastElementChild.textContent=p;$('ago').textContent=t;dur=k=='vid'?8000:6000}
+var sls=[...$('slides').children];const bars=[...$('bars').children].map(x=>x.firstChild),tlb=[...$('tl').querySelectorAll('button')];
+var si=0,seen=false;let st=0,dur=6000,paused=false;
+function show(i){si=(i+S.length)%S.length;st=performance.now();sls.forEach((s,j)=>{s.classList.toggle('on',j===si);const v=s.querySelector('video');if(v){if(j===si){try{v.currentTime=0}catch(e){}if(seen&&!reduce)play(v)}else v.pause()}});bars.forEach((b,j)=>b.style.width=j<si?'100%':'0');tlb.forEach((b,j)=>b.setAttribute('aria-current',j===si));const [t,h,p,k]=S[si];$('cap').firstElementChild.textContent=h;$('cap').lastElementChild.textContent=p;$('ago').textContent=t;dur=k=='vid'?8000:6000}
 $('sb').onclick=()=>show(si-1);$('sf').onclick=()=>show(si+1);
 $('tl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
 const ph=$('phone');let pd=0;ph.addEventListener('pointerdown',()=>{pd=performance.now();paused=true});addEventListener('pointerup',()=>{paused=false});
-new IntersectionObserver(es=>{seen=es[0].isIntersecting;const v=sls[si].querySelector('video');if(v){if(seen&&!reduce){const p=v.play();p&&p.catch(()=>{})}else v.pause()}}).observe(ph);
+new IntersectionObserver(es=>{seen=es[0].isIntersecting;const v=sls[si].querySelector('video');if(v){if(seen&&!reduce)play(v);else v.pause()}}).observe(ph);
 show(0);
 
 /* tilt */
 if(matchMedia('(hover:hover)').matches&&!reduce)document.querySelectorAll('.tc .ph').forEach(p=>{p.addEventListener('pointermove',e=>{const r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;p.style.transform=`perspective(900px) rotateY(${x*12}deg) rotateX(${-y*10}deg) scale(1.02)`});p.addEventListener('pointerleave',()=>p.style.transform='')});
 
-/* matcha builder */
+/* matcha builder: an animated drink that re-pours on every choice */
 const MB={t:document.querySelector('[data-k=t]'),m:document.querySelector('[data-k=m]'),f:document.querySelector('[data-k=f]'),s:document.querySelector('[data-k=s]')};
-const milkC=['#efe6d4','#fbf8f1','#f6f4ef','#efe2cf'],flav=[['',0],['#e0566e',.5],['#f1dfb0',.5],['#c7863f',.5]];
-$('ices').innerHTML=[[12,30,-8],[48,22,10],[28,48,4],[56,52,-14]].map(([l,t,r])=>`<i class="ice" style="left:${l}%;top:${t}%;transform:rotate(${r}deg)"></i>`).join('');
-function mix(){const t=val(MB.t),m=val(MB.m),f=val(MB.f),s=val(MB.s);const hot=t===1;
-$('lsy').style.height=f?'16%':'0';$('lsy').style.background=flav[f][0]||'transparent';
-$('lmk').style.height=hot?'78%':(f?'62%':'64%');$('lmk').style.background=milkC[m];
-$('lmt').style.height=['18%','28%','40%'][s];$('lmt').style.top=hot?'21%':'12%';$('lmt').style.opacity=hot?.92:1;
-$('foam').style.opacity=hot?1:0;$('straw').style.opacity=hot?0:1;document.querySelectorAll('.ice').forEach(x=>x.style.opacity=hot?0:1);
-const nm=[hot?'Hot':'Iced',['','strawberry','vanilla','salted caramel'][f],'matcha,',['oat','whole','coconut','almond'][m],s==2?'double':s==0?'light':''].filter(Boolean).join(' ');
-$('mname').textContent=nm[0].toUpperCase()+nm.slice(1);$('mprice').textContent='£'+(4.2+(hot?0:.3)+flav[f][1]+(s==2?.6:0)+(m?0:0)).toFixed(2);$('glass').setAttribute('aria-label','Your drink: '+nm)}
+const MILK=[['oat','#eadbbf','#d9c39c'],['whole','#fbf8f1','#e9e2d3'],['coconut','#f4f2ea','#e2ddcf'],['almond','#ead7ba','#d4b98f']];
+const FL=[['',null],['strawberry','#e0566e'],['vanilla','#f1dfb0'],['salted caramel','#c7863f']];
+const ST=[['light','#a8c46f','#8fb14a',52],['regular','#86ab3f','#5f8a22',86],['double','#5f8a22','#3f6512',124]];
+$('dust').innerHTML=Array.from({length:14},(_,i)=>`<i style="left:${8+i*6.3}%;animation-delay:${(i*0.7)%9}s"></i>`).join('');
+function iced(m,f,s){const [mn,mc,md]=MILK[m],[fn,fc]=FL[f],[sn,c1,c2,h]=ST[s];const T=118,B=T+h;
+const wave=`M0 ${T} q30 -7 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V${T+14} H0 Z`;
+return `<svg viewBox="0 0 300 440" aria-hidden="true"><defs>
+<clipPath id="gc"><path d="M50 58 L250 58 L231 408 Q229 422 215 422 L85 422 Q71 422 69 408 Z"/></clipPath>
+<linearGradient id="gmt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>
+<linearGradient id="gmk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mc}"/><stop offset="1" stop-color="${md}"/></linearGradient>
+<linearGradient id="gsy" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${fc||mc}"/><stop offset="1" stop-color="${fc||mc}" stop-opacity="0"/></linearGradient>
+<linearGradient id="gic" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#dfeef2" stop-opacity=".35"/></linearGradient>
+<linearGradient id="ggl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></linearGradient>
+<radialGradient id="gsh"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="150" cy="428" rx="105" ry="12" fill="url(#gsh)"/>
+<line x1="196" y1="8" x2="168" y2="300" stroke="#5e1650" stroke-width="13" stroke-linecap="round"/>
+<g clip-path="url(#gc)"><g class="liq">
+<rect x="0" y="${T}" width="300" height="320" fill="url(#gmk)"/>
+${fc?`<rect x="0" y="330" width="300" height="100" fill="url(#gsy)"/><path class="stk" d="M70 400 C110 360 170 395 230 350" stroke="${fc}" stroke-width="9" fill="none" stroke-linecap="round" opacity=".55"/>`:''}
+<path d="M0 ${T} H300 V${B} C250 ${B+20} 210 ${B-16} 150 ${B+8} S50 ${B-14} 0 ${B+6} Z" fill="url(#gmt)"/>
+<path class="stk" d="M80 ${B} C95 ${B+60} 140 ${B+40} 150 ${B+110}" stroke="${c2}" stroke-width="10" fill="none" stroke-linecap="round" opacity=".45"/>
+<path class="stk" d="M200 ${B-4} C185 ${B+50} 230 ${B+70} 205 ${B+140}" stroke="${c1}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".4" style="animation-delay:.3s"/>
+<g class="wv"><path d="${wave}" fill="#ffffff" opacity=".22"/></g>
+</g>
+${[[78,150,-10,0],[150,130,12,.8],[104,226,6,1.6],[168,214,-16,.4],[124,300,10,1.2]].map(([x,y,r,d])=>`<g class="icb" style="animation-delay:${d}s"><rect x="${x}" y="${y}" width="58" height="58" rx="11" transform="rotate(${r} ${x+29} ${y+29})" fill="url(#gic)" stroke="#fff" stroke-opacity=".8" stroke-width="2"/><rect x="${x+8}" y="${y+8}" width="20" height="7" rx="3.5" transform="rotate(${r} ${x+29} ${y+29})" fill="#fff" opacity=".85"/></g>`).join('')}
+</g>
+<path d="M50 58 L250 58 L231 408 Q229 422 215 422 L85 422 Q71 422 69 408 Z" fill="url(#ggl)" stroke="#ffffff" stroke-opacity=".75" stroke-width="3"/>
+<ellipse cx="150" cy="58" rx="100" ry="7" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.5"/>
+<rect x="66" y="80" width="9" height="300" rx="4.5" fill="#fff" opacity=".35"/>
+${[[90,100],[216,140],[226,240],[82,330],[208,340],[100,380],[236,180],[72,200]].map(([x,y],i)=>`<g opacity=".8"><ellipse cx="${x}" cy="${y}" rx="${2+i%3}" ry="${3+i%3}" fill="#fff" opacity=".55"/><circle cx="${x-.8}" cy="${y-1.2}" r="1" fill="#fff"/></g>`).join('')}
+</svg>`}
+function hot(m,f,s){const [mn,mc,md]=MILK[m],[fn,fc]=FL[f],[sn,c1,c2]=ST[s];
+return `<svg viewBox="0 0 300 440" aria-hidden="true"><defs>
+<linearGradient id="hcup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e7dccb"/><stop offset=".35" stop-color="#fbf6ec"/><stop offset="1" stop-color="#d9ccb7"/></linearGradient>
+<radialGradient id="hsf" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient>
+<radialGradient id="hsh"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<clipPath id="hcl"><path d="M48 218 L252 218 Q248 340 204 392 L96 392 Q52 340 48 218 Z"/></clipPath></defs>
+<ellipse cx="150" cy="420" rx="140" ry="16" fill="url(#hsh)"/>
+<g class="cupin">
+<ellipse cx="150" cy="404" rx="132" ry="24" fill="#efe6d6"/><ellipse cx="150" cy="400" rx="110" ry="17" fill="#e1d5c1"/>
+<path d="M246 250 C306 246 304 338 226 334" fill="none" stroke="#efe6d6" stroke-width="18" stroke-linecap="round"/>
+<path d="M48 218 L252 218 Q248 340 204 392 L96 392 Q52 340 48 218 Z" fill="url(#hcup)"/>
+<rect x="40" y="246" width="220" height="16" fill="#5e1650" clip-path="url(#hcl)"/>
+<text x="150" y="330" text-anchor="middle" font-family="Cinzel,serif" font-weight="800" font-size="34" fill="#5e1650" opacity=".85">56</text>
+<ellipse cx="150" cy="218" rx="102" ry="24" fill="#f7f1e6"/>
+<ellipse cx="150" cy="221" rx="90" ry="18" fill="url(#hsf)"/>
+${fc?`<ellipse cx="150" cy="221" rx="78" ry="14" fill="none" stroke="${fc}" stroke-width="4" opacity=".7"/>`:''}
+<path d="M150 236 C120 222 126 206 140 208 C146 209 150 214 150 218 C150 214 154 209 160 208 C174 206 180 222 150 236 Z" fill="${mc}"/>
+<path d="M150 236 L150 206" stroke="${mc}" stroke-width="3"/>
+${[[112,0],[150,1.1],[188,2.2]].map(([x,d])=>`<path class="stm" style="animation-delay:${d}s" d="M${x} 196 c-14 -18 14 -30 0 -52 c-12 -16 10 -26 2 -40" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="7" stroke-linecap="round"/>`).join('')}
+</g></svg>`}
+function mix(){const t=val(MB.t),m=val(MB.m),f=val(MB.f),s=val(MB.s),h=t===1;
+$('drink').innerHTML=h?hot(m,f,s):iced(m,f,s);
+const nm=[h?'Hot':'Iced',FL[f][0],'matcha,',MILK[m][0],s==2?'double':s==0?'light':''].filter(Boolean).join(' ');
+const price=4.2+(h?0:.3)+(f?.5:0)+(s==2?.6:0);
+$('mname').textContent=nm[0].toUpperCase()+nm.slice(1);$('mprice').textContent='£'+price.toFixed(2);
+$('mdesc').textContent=`Ceremonial grade matcha, ${['one','two','three'][s]} scoop${s?'s':''}, ${MILK[m][0]} milk${f?', '+FL[f][0]+' syrup':''}, ${h?'steamed and topped with a matcha heart':'poured over ice'}.`;
+$('mchip').textContent=nm[0].toUpperCase()+nm.slice(1)+' \u00b7 £'+price.toFixed(2);
+$('drink').setAttribute('aria-label','Your drink: '+nm)}
 Object.values(MB).forEach(el=>opts(el,mix));mix();
 
 /* menu */
@@ -463,7 +571,7 @@ $('stamp').onclick=()=>{stamps=stamps>=10?1:stamps+1;drawCups()};$('sreset').onc
 
 /* hero + loop */
 const top=$('top'),mask=$('mask'),late=$('late'),hcap=$('hcap'),nav=$('nav'),hv=$('hv');
-new IntersectionObserver(es=>{if(es[0].isIntersecting&&!reduce){const p=hv.play();p&&p.catch(()=>{})}else hv.pause()}).observe(hv);
+
 function frame(now){
 nav.classList.toggle('s',scrollY>innerHeight*(mob()?.6:1.6));
 if(!mob()&&!reduce){const r=top.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));const e=p*p;mask.style.transform=`scale(${1+e*9})`;mask.style.opacity=String(1-Math.min(1,Math.max(0,(p-.35)/.4)));hcap.style.opacity=String(1-Math.min(1,p*3));late.style.opacity=String(Math.min(1,Math.max(0,(p-.6)/.3)))}else{mask.style.transform='';mask.style.opacity='';hcap.style.opacity=''}
