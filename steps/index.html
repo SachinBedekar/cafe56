@@ -39,6 +39,11 @@ img,video{max-width:100%;display:block}
 <style>
 nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:14px;padding:12px max(5vw,16px);transition:background .3s,box-shadow .3s}
 nav.s{background:#f5eee3ee;backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--ln)}
+.lg{background:#f5eee3f0;padding:6px 14px;border-radius:999px;box-shadow:0 6px 20px -8px #0006}
+nav ul{background:var(--pd);border-radius:999px;padding:4px;box-shadow:0 8px 24px -10px #000a}
+nav a.l{color:#f5eee3!important;border-radius:999px;padding:9px 14px}
+nav a.l:hover,nav a.l:focus-visible{background:var(--mt);color:#1a2608!important}
+nav.s .lg{box-shadow:none}
 .lg{font:800 22px Cinzel,serif;letter-spacing:.08em;color:var(--ink);text-decoration:none}
 nav ul{display:flex;list-style:none;gap:2px;margin:0 0 0 auto;padding:0}
 nav a.l{display:block;padding:10px 12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
