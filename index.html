@@ -82,6 +82,9 @@ body{padding-bottom:84px}}
 .flt span{padding:9px 15px;border-radius:999px;background:#ffffffe6;color:#2c0a26;font-weight:800;font-size:14px;box-shadow:0 14px 30px -12px #0008;animation:bob2 5s ease-in-out infinite}
 .flt span:nth-child(2){animation-delay:1.2s;margin-left:24px}.flt span:nth-child(3){animation-delay:2.4s}
 @keyframes bob2{50%{transform:translateY(-10px)}}
+.tplay{position:absolute;z-index:3;left:50%;top:42%;transform:translate(-50%,-50%);display:none;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;border:0;background:#fffffff0;color:#2c0a26;font:800 16px Figtree,sans-serif;box-shadow:0 18px 40px -14px #000a;cursor:pointer}
+.tplay.on{display:inline-flex}
+.tplay::before{content:"";border-left:12px solid #2c0a26;border-top:8px solid transparent;border-bottom:8px solid transparent}
 .cue{position:absolute;right:max(5vw,16px);bottom:34px;z-index:2;writing-mode:vertical-rl;font-size:13px;letter-spacing:.1em;color:#f2dfe9}
 .cue::after{content:"";display:block;width:1px;height:60px;margin:10px auto 0;background:#fff;animation:cue 2s infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -101,6 +104,7 @@ body{padding-bottom:84px}}
 <div class="cta"><a class="btn f" href="#menu">Order ahead</a><a class="btn" href="#slice">Watch the slice</a></div>
 </div>
 <span class="cue">Scroll</span>
+<button class="tplay" id="tplay" type="button">Tap to play the pour</button>
 </header>
 <div class="tick" aria-hidden="true"><div id="tk"></div></div>
 
@@ -556,14 +560,18 @@ const val=el=>[...el.children].findIndex(x=>x.getAttribute('aria-pressed')==='tr
 /* video: phones get lighter 960px files, larger screens the sharp 1920px ones; every clip plays muted and looping while on screen */
 const small=Math.min(screen.width,innerWidth)<820;
 const setSrc=v=>{if(v.dataset.src&&!v.getAttribute('src')){v.src=small?v.dataset.src.replace('.mp4','-m.mp4'):v.dataset.src}};
+const hint=document.getElementById('tplay');
 const play=v=>{setSrc(v);v.muted=true;v.defaultMuted=true;v.playsInline=true;if(v.readyState===0)v.load();const p=v.play();p&&p.catch(()=>{})};
 document.querySelectorAll('video').forEach(v=>{setSrc(v);v.muted=true;v.setAttribute('muted','');v.setAttribute('playsinline','')});
-const vio=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;v._vis=en.isIntersecting;if(en.isIntersecting&&!reduce)play(v);else v.pause()}),{threshold:.05});
+const vio=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;v._vis=en.isIntersecting;if(en.isIntersecting)play(v);else v.pause()}),{threshold:.05});
 document.querySelectorAll('video.av').forEach(v=>vio.observe(v));
-const wake=()=>{if(reduce)return;document.querySelectorAll('video.av').forEach(v=>{if(v._vis&&v.paused)play(v)});const sv=sls[si]&&sls[si].querySelector('video');if(sv&&seen&&sv.paused)play(sv)};
+const wake=()=>{hint&&hint.classList.remove('on');document.querySelectorAll('video.av').forEach(v=>{if(v._vis&&v.paused)play(v)});const sv=sls[si]&&sls[si].querySelector('video');if(sv&&seen&&sv.paused)play(sv)};
 ['pointerdown','touchstart','keydown','scroll'].forEach(t=>addEventListener(t,wake,{passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
 addEventListener('load',wake);setTimeout(wake,1500);
+$('tplay').addEventListener('click',()=>{document.querySelectorAll('video.av').forEach(v=>{if(v._vis!==false)play(v)});hint.classList.remove('on')});
+setTimeout(()=>{const h=document.getElementById('hv');if(h.paused&&h.getBoundingClientRect().bottom>0)hint.classList.add('on')},3000);
+document.getElementById('hv').addEventListener('playing',()=>hint.classList.remove('on'));
 document.querySelectorAll('.clip').forEach(c=>c.addEventListener('click',()=>{const v=c.querySelector('video');v.paused?play(v):v.pause()}));
 
 /* stories */
@@ -573,11 +581,11 @@ $('bars').innerHTML=S.map(()=>'<i><b></b></i>').join('');
 $('tl').innerHTML=S.map(([t,h],i)=>`<li><button data-i="${i}"><b>${t}</b>${esc(h)}</button></li>`).join('');
 var sls=[...$('slides').children];const bars=[...$('bars').children].map(x=>x.firstChild),tlb=[...$('tl').querySelectorAll('button')];
 var si=0,seen=false;let st=0,dur=6000,paused=false;
-function show(i){si=(i+S.length)%S.length;st=performance.now();sls.forEach((s,j)=>{s.classList.toggle('on',j===si);const v=s.querySelector('video');if(v){if(j===si){try{v.currentTime=0}catch(e){}if(seen&&!reduce)play(v)}else v.pause()}});bars.forEach((b,j)=>b.style.width=j<si?'100%':'0');tlb.forEach((b,j)=>b.setAttribute('aria-current',j===si));const [t,h,p,k]=S[si];$('cap').firstElementChild.textContent=h;$('cap').lastElementChild.textContent=p;$('ago').textContent=t;dur=k=='vid'?8000:6000}
+function show(i){si=(i+S.length)%S.length;st=performance.now();sls.forEach((s,j)=>{s.classList.toggle('on',j===si);const v=s.querySelector('video');if(v){if(j===si){try{v.currentTime=0}catch(e){}if(seen)play(v)}else v.pause()}});bars.forEach((b,j)=>b.style.width=j<si?'100%':'0');tlb.forEach((b,j)=>b.setAttribute('aria-current',j===si));const [t,h,p,k]=S[si];$('cap').firstElementChild.textContent=h;$('cap').lastElementChild.textContent=p;$('ago').textContent=t;dur=k=='vid'?8000:6000}
 $('sb').onclick=()=>show(si-1);$('sf').onclick=()=>show(si+1);
 $('tl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
 const ph=$('phone');let pd=0;ph.addEventListener('pointerdown',()=>{pd=performance.now();paused=true});addEventListener('pointerup',()=>{paused=false});
-new IntersectionObserver(es=>{seen=es[0].isIntersecting;const v=sls[si].querySelector('video');if(v){if(seen&&!reduce)play(v);else v.pause()}}).observe(ph);
+new IntersectionObserver(es=>{seen=es[0].isIntersecting;const v=sls[si].querySelector('video');if(v){if(seen)play(v);else v.pause()}}).observe(ph);
 show(0);
 
 /* tilt */
