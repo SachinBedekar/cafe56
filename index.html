@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cafe 56 Bristol</title>
-<meta name="claude:search" content="Concept website for Cafe 56, an independent bakery and matcha bar on Colston Street, Bristol. A latte pour plays inside giant 56 numerals, a tap-through Today at 56 story, an animated build-your-matcha drink stage, a reel of three video clips, a celebration cake builder, a tabbed menu, an order-ahead bag, Instagram reviews, a matcha stamp card and a walk down Christmas Steps to nearby sights. Cream paper, deep plum and matcha green, with a phone-style bottom bar on mobile.">
+<meta name="claude:search" content="Concept website for Cafe 56, an independent bakery and matcha bar on Colston Street, Bristol. A latte pour plays inside giant 56 numerals, a swipeable flavour switcher that recolours the whole scene around a hero drink, a tap-through Today at 56 story, an animated build-your-matcha drink stage, a reel of three video clips, a celebration cake builder, a tabbed menu, an order-ahead bag, Instagram reviews, a matcha stamp card and a walk down Christmas Steps to nearby sights. Cream paper, deep plum and matcha green, with a phone-style bottom bar on mobile.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Figtree:wght@400;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -60,7 +60,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .tab a.o{background:var(--mt);color:#1a2608}
 body{padding-bottom:84px}}
 </style>
-<nav id="nav"><a class="lg" href="#top">CAFE 56</a><ul><li><a class="l" href="#today">Today</a></li><li><a class="l" href="#bakes">Bakes</a></li><li><a class="l" href="#matcha">Matcha bar</a></li><li><a class="l" href="#menu">Menu</a></li><li><a class="l" href="#gram">Instagram</a></li><li><a class="l" href="#steps">Explore</a></li></ul><button class="btn f" id="bagb" type="button">Your bag<span class="badge" id="bc1">0</span></button></nav>
+<nav id="nav"><a class="lg" href="#top">CAFE 56</a><ul><li><a class="l" href="#flav">Flavours</a></li><li><a class="l" href="#today">Today</a></li><li><a class="l" href="#bakes">Bakes</a></li><li><a class="l" href="#matcha">Matcha bar</a></li><li><a class="l" href="#menu">Menu</a></li><li><a class="l" href="#gram">Instagram</a></li><li><a class="l" href="#steps">Explore</a></li></ul><button class="btn f" id="bagb" type="button">Your bag<span class="badge" id="bc1">0</span></button></nav>
 <div class="tab"><a href="#today"><b>Now</b>Today</a><a href="#matcha"><b>Mix</b>Matcha</a><a href="#menu"><b>Eat</b>Menu</a><a class="o" href="#bag" id="bagt"><b>Bag <span id="bc2">0</span></b>Order</a></div>
 
 <style>
@@ -101,12 +101,81 @@ body{padding-bottom:84px}}
 <p class="k">Bakery and matcha bar, Christmas Steps</p>
 <h1 id="h1">CAFE 56</h1>
 <p class="lead">Fresh handmade bread every morning, hand-whisked matcha, celebration cakes and proper coffee, behind a plum door on Colston Street, Bristol.</p>
-<div class="cta"><a class="btn f" href="#menu">Order ahead</a><a class="btn" href="#slice">Watch the slice</a></div>
+<div class="cta"><a class="btn f" href="#menu">Order ahead</a><a class="btn" href="#flav">Pick your flavour</a></div>
 </div>
 <span class="cue">Scroll</span>
 <button class="tplay" id="tplay" type="button">Tap to play the pour</button>
 </header>
 <div class="tick" aria-hidden="true"><div id="tk"></div></div>
+
+<style>
+#flav{--c1:#6a9a35;--c2:#27450f;position:relative;min-height:100svh;overflow:hidden;color:#fff;background:#27450f;display:grid;align-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.fbg{position:absolute;inset:0;transition:opacity .8s}
+.fgw{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;overflow:hidden}
+.fgw b{font:800 clamp(110px,30vw,460px)/.8 Cinzel,serif;letter-spacing:-.02em;color:#fff;opacity:.13;white-space:nowrap;transition:transform .7s cubic-bezier(.2,.7,.1,1),opacity .4s}
+.fgw b.sw{transform:translateX(-12%) scale(1.08);opacity:0}
+.fin{position:relative;z-index:3;width:100%;max-width:1240px;margin:0 auto;padding:90px max(5vw,16px) 120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,.8fr);gap:20px;align-items:center}
+.ftx .k{color:#fff;opacity:.9}
+.ftx h2{font-size:clamp(36px,4.6vw,64px);color:#fff;margin:0 0 10px}
+.ftx p{margin:0 0 16px;max-width:26em;color:#ffffffe0}
+.ftx .pr{font:800 34px Cinzel,serif;margin-right:16px}
+.ftx .row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.ftx .btn{background:#fff;border-color:#fff;color:#251020}
+.ftx>*{transition:opacity .35s,transform .5s}
+.ftx.sw>*{opacity:0;transform:translateY(18px)}
+.fcup{position:relative;height:min(72svh,640px);display:flex;justify-content:center;align-items:center}
+.fcup img{height:100%;width:auto;max-width:none;flex:none;filter:drop-shadow(0 40px 40px #0006);transition:transform .55s cubic-bezier(.3,.7,.2,1),opacity .35s;animation:cupb 5s ease-in-out infinite}
+.fcup img.out{transform:translateX(-70%) rotate(-18deg) scale(.7);opacity:0}
+.fcup img.pre{transform:translateX(70%) rotate(18deg) scale(.7);opacity:0;transition:none}
+@keyframes cupb{50%{translate:0 -14px}}
+.fcup::after{content:"";position:absolute;left:18%;right:18%;bottom:-2%;height:8%;background:radial-gradient(closest-side,#0007,transparent)}
+.fls{list-style:none;margin:0;padding:0;display:grid;gap:6px;justify-self:end}
+.fls button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:6px 16px 6px 8px;border-radius:999px;border:1.5px solid #ffffff40;background:#ffffff14;color:#fff;font:700 15px Figtree,sans-serif;cursor:pointer;text-align:left;transition:background .3s,transform .3s}
+.fls button i{width:30px;height:30px;border-radius:50%;border:2px solid #fff;flex:none}
+.fls button[aria-pressed=true]{background:#fff;color:#251020;transform:translateX(-10px)}
+.fing{position:absolute;inset:0;z-index:2;pointer-events:none}
+.fing span{position:absolute;display:block;transition:transform .25s ease-out,opacity .5s}
+.fing img{width:100%;display:block;animation:ingb 6s ease-in-out infinite;filter:drop-shadow(0 16px 14px #0005)}
+.fing.sw span{opacity:0;transform:scale(.4) rotate(40deg)!important}
+@keyframes ingb{50%{translate:0 -22px;rotate:10deg}}
+.fnav{position:absolute;z-index:4;left:0;right:0;bottom:28px;display:flex;justify-content:center;align-items:center;gap:14px}
+.fnav .ar{width:52px;height:52px;border-radius:50%;border:1.5px solid #ffffff66;background:#ffffff1f;color:#fff;font-size:22px;cursor:pointer}
+.fdots{display:flex;gap:10px}
+.fdots button{width:44px;height:44px;border-radius:50%;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.fdots button i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;transition:transform .3s}
+.fdots button[aria-pressed=true] i{transform:scale(1.6);box-shadow:0 0 0 3px #ffffff55}
+.fhint{position:absolute;z-index:4;top:84px;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:#ffffffe6;color:#251020;font-weight:800;font-size:14px;white-space:nowrap}
+@media(max-width:900px){.fin{grid-template-columns:1fr;text-align:center;padding-top:124px;padding-bottom:104px;gap:10px}.fcup{height:40svh;order:-1}.ftx h2{font-size:34px}.ftx p{font-size:15.5px}.fgw b{font-size:44vw}.fls{display:none}.ftx p{margin-inline:auto}.ftx .row{justify-content:center}.ftx .k{display:none}}
+
+@media(max-width:760px){.fnav{bottom:94px}.fin{padding-top:110px;padding-bottom:168px}.fcup{height:36svh}}
+#kin{background:var(--pd);color:var(--cr);overflow:hidden;padding-block:clamp(70px,10vw,150px)}
+.kw{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px);font:800 clamp(44px,9.5vw,150px)/.95 Cinzel,serif;letter-spacing:-.01em;display:flex;flex-wrap:wrap;gap:0 .28em}
+.kw span{opacity:.14;transform:translateY(.25em) skewX(-8deg);transition:opacity .5s,transform .7s cubic-bezier(.2,.7,.1,1),color .5s}
+.kw span.on{opacity:1;transform:none}
+.kw span.g.on{color:var(--mt)}
+.mq{white-space:nowrap;font:800 clamp(54px,9vw,130px)/1 Cinzel,serif;margin-top:clamp(30px,5vw,70px);will-change:transform}
+.mq span{color:transparent;-webkit-text-stroke:1.5px #f5eee3aa;margin-right:.35em}
+.mq span.f{color:var(--mt);-webkit-text-stroke:0}
+.mq.b{margin-top:10px}
+.ks{max-width:1240px;margin:clamp(30px,5vw,60px) auto 0;padding-inline:max(5vw,16px);color:#e6d6e0;font-size:clamp(17px,1.8vw,21px);max-width:44em;margin-left:max(5vw,calc((100vw - 1240px)/2 + 5vw))}
+</style>
+<section id="flav" aria-label="Pick your flavour">
+<div class="fbg" id="fbgA"></div><div class="fbg" id="fbgB" style="opacity:0"></div>
+<div class="fgw" aria-hidden="true"><b id="fgw"></b></div>
+<div class="fing" id="fing" aria-hidden="true"></div>
+<span class="fhint" id="fhint">Swipe for a whole new flavour</span>
+<div class="fin">
+<div class="ftx" id="ftx"><p class="k">Pick your flavour</p><h2 id="fname"></h2><p id="fdesc"></p><div class="row"><span class="pr" id="fprice"></span><button class="btn" type="button" id="fadd">Add to bag</button></div></div>
+<div class="fcup"><img id="fcup" alt="" draggable="false"></div>
+<ul class="fls" id="fls"></ul>
+</div>
+<div class="fnav"><button class="ar" id="fprev" aria-label="Previous flavour">‹</button><div class="fdots" id="fdots"></div><button class="ar" id="fnext" aria-label="Next flavour">›</button></div>
+</section>
+<section id="kin" aria-label="Good things go into every cup">
+<div class="kw" id="kw"><span>Good</span><span>things</span><span>go</span><span>into</span><span class="g">every</span><span class="g">cup.</span></div>
+<div class="mq" id="mq1" aria-hidden="true"></div><div class="mq b" id="mq2" aria-hidden="true"></div>
+<p class="ks">Ceremonial matcha whisked by hand, real fruit, proper espresso and bakes made this morning. Nothing from a machine, nothing reheated.</p>
+</section>
 
 <style>
 #today{background:var(--pd);color:var(--cr)}
@@ -754,6 +823,46 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&$('lb').classList.contains('
 if(window.C56_IG_FEED_URL&&EMBED){fetch(window.C56_IG_FEED_URL).then(r=>r.json()).then(j=>{const posts=Array.isArray(j)?j:j.posts||[];if(!posts.length)return;$('igf').hidden=true;$('igstats').textContent=`${posts.length} latest posts \u00b7 live from Instagram`;$('iggrid').innerHTML=posts.map(p=>{const img=(p.sizes&&p.sizes.medium&&p.sizes.medium.mediaUrl)||p.thumbnailUrl||p.mediaUrl;const cap=(p.caption||'').replace(/#\S+|@\S+/g,'').trim().slice(0,90);return `<a class="ig" href="${esc(p.permalink)}"><img src="${esc(img)}" alt="${esc(cap)}" loading="lazy"><span class="ov"><span class="tp2"><i>${esc(p.mediaType||'Post')}</i></span><span><b>${esc(cap||'View on Instagram')}</b></span></span></a>`}).join('')}).catch(()=>{})}
 
 
+/* flavour switcher: swipe, arrows, dots or the list recolour the whole scene */
+const FLV=[
+{n:'Classic Matcha',w:'MATCHA',c1:'#7fae3f',c2:'#27450f',img:'matcha',ing:'leaf',p:4.5,d:'Ceremonial matcha whisked by hand, poured over milk and ice. The one a local creator ranked in Bristol\u2019s top five.'},
+{n:'Strawberry Matcha',w:'BERRY',c1:'#e0668a',c2:'#8f2148',img:'strawberry',ing:'strawb',p:5,d:'Real strawberry at the bottom, milk in the middle and bright green matcha on top. Stir it or sip the layers.'},
+{n:'Blueberry Matcha',w:'BLUE',c1:'#7a5fd0',c2:'#2f1d6b',img:'blueberry',ing:'blueb',p:5,d:'Blueberry compote under hand-whisked matcha. A regular on the Cafe 56 feed.'},
+{n:'Salted Caramel Latte',w:'CARAMEL',c1:'#c9853c',c2:'#6a3610',img:'caramel',ing:'caramel',p:4.2,d:'Double espresso, steamed milk and salted caramel, finished with a caramel drizzle.'},
+{n:'Midnight Mocha',w:'MOCHA',c1:'#5a3524',c2:'#170b06',img:'mocha',ing:'bean',p:4.3,d:'Dark chocolate melted into espresso and milk. Rich, bold and not too sweet.'}];
+const FPOS=[[6,16,13,-20,1.6],[84,12,10,25,1.1],[14,70,9,40,.8],[78,66,14,-35,1.8],[46,6,7,10,.6],[92,42,8,60,1.3],[2,44,7,-50,1],[62,84,6,15,.7]];
+FLV.forEach(f=>{new Image().src=`img/f-${f.img}.webp`;new Image().src=`img/i-${f.ing}.webp`});
+$('fls').innerHTML=FLV.map((f,i)=>`<li><button type="button" data-i="${i}" aria-pressed="false"><i style="background:${f.c1}"></i>${esc(f.n)}</button></li>`).join('');
+$('fdots').innerHTML=FLV.map((f,i)=>`<button type="button" data-i="${i}" aria-pressed="false" aria-label="${esc(f.n)}"><i style="background:${f.c1}"></i></button>`).join('');
+const fl=$('flav');let fi=-1,fA=true,fBusy=false,fAuto=0;
+const fbg=f=>`radial-gradient(90% 80% at 50% 45%,${f.c1} 0%,${f.c2} 78%)`;
+function fset(i,first){i=(i+FLV.length)%FLV.length;if(i===fi||fBusy)return;const f=FLV[i],dir=first?0:1;fi=i;fBusy=true;
+const a=$('fbgA'),b=$('fbgB'),on=fA?b:a,off=fA?a:b;on.style.background=fbg(f);on.style.opacity=1;off.style.opacity=0;fA=!fA;fl.style.background=f.c2;
+[...$('fls').querySelectorAll('button'),...$('fdots').children].forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===i));
+const cup=$('fcup'),tx=$('ftx'),gw=$('fgw'),ing=$('fing');
+const fill=()=>{$('fname').textContent=f.n;$('fdesc').textContent=f.d;$('fprice').textContent='\u00a3'+f.p.toFixed(2);gw.textContent=f.w;cup.src=`img/f-${f.img}.webp`;cup.alt=f.n;
+ing.innerHTML=FPOS.map(([x,y,w,r,dp],k)=>`<span data-d="${dp}" style="left:${x}%;top:${y}%;width:clamp(48px,${w}vw,190px);rotate:${r}deg"><img src="img/i-${f.ing}.webp" alt="" style="animation-delay:${-k*.8}s;${k%3==2?'filter:blur(2px) drop-shadow(0 16px 14px #0005)':''}"></span>`).join('')};
+if(first){fill();fBusy=false;return}
+cup.classList.add('out');tx.classList.add('sw');gw.classList.add('sw');ing.classList.add('sw');
+setTimeout(()=>{fill();cup.classList.remove('out');cup.classList.add('pre');void cup.offsetWidth;cup.classList.remove('pre');tx.classList.remove('sw');gw.classList.remove('sw');requestAnimationFrame(()=>ing.classList.remove('sw'));setTimeout(()=>fBusy=false,350)},360)}
+const fgo=d=>{fAuto=0;$('fhint').style.opacity=0;fset(fi+d)};
+$('fprev').onclick=()=>fgo(-1);$('fnext').onclick=()=>fgo(1);
+[$('fls'),$('fdots')].forEach(el=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(b){fAuto=0;$('fhint').style.opacity=0;fset(+b.dataset.i)}}));
+let fx=null;fl.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))fx=e.clientX});
+fl.addEventListener('pointerup',e=>{if(fx===null)return;const dx=e.clientX-fx;fx=null;if(Math.abs(dx)>45)fgo(dx<0?1:-1)});
+fl.addEventListener('pointercancel',()=>fx=null);
+fl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')fgo(1);if(e.key==='ArrowLeft')fgo(-1)});
+fl.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=fl.getBoundingClientRect(),mx=(e.clientX-r.left)/r.width-.5,my=(e.clientY-r.top)/r.height-.5;$('fing').querySelectorAll('span').forEach(sp=>{const d=+sp.dataset.d;sp.style.transform=`translate(${(-mx*46*d).toFixed(1)}px,${(-my*34*d).toFixed(1)}px)`});$('fcup').style.translate=`${(mx*18).toFixed(1)}px 0`});
+$('fadd').onclick=()=>addBag(FLV[fi].n,FLV[fi].p);
+let fSeen=false;new IntersectionObserver(es=>{fSeen=es[0].isIntersecting},{threshold:.5}).observe(fl);
+fset(0,true);
+const kws=[...$('kw').children],kin=$('kin');
+const mqt=['Matcha','Caramel','Strawberry','Blueberry','Mocha','Basque','Red velvet'];
+$('mq1').innerHTML=[...mqt,...mqt,...mqt].map((t,i)=>`<span class="${i%3==1?'f':''}">${t} \u2726</span>`).join('');
+$('mq2').innerHTML=[...mqt,...mqt,...mqt].reverse().map((t,i)=>`<span class="${i%4==2?'f':''}">${t} \u2726</span>`).join('');
+function flavFrame(y,vh){if(fSeen){fAuto++;if(fAuto>330){fAuto=0;fset(fi+1)}}
+const r=kin.getBoundingClientRect();if(r.top<vh&&r.bottom>0){const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(vh*.55)));kws.forEach((w,i)=>w.classList.toggle('on',p>(i+.4)/kws.length));const sh=(vh-r.top)*.35;$('mq1').style.transform=`translateX(${-sh}px)`;$('mq2').style.transform=`translateX(${sh-900}px)`}}
+
 /* hero */
 $('h1').innerHTML=[...'CAFE 56'].map((ch,i)=>ch==' '?' ':`<span style="animation-delay:${.15+i*.09}s">${ch}</span>`).join('');
 const tkw=['Hand-whisked matcha','Matcha Basque cheesecake','Red velvet','Ferrero Rocher cake','Fresh handmade bread','Salted caramel cookies','Indian egg puffs','Organic herbal teas'];
@@ -788,6 +897,7 @@ if(sr.top<vh&&sr.bottom>0){drawF(Math.min(SN-1,Math.round(sp*(SN-1))));$('sprog'
 if(!reduce)pars.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<vh){const k=(r.top+r.height/2-vh/2)/vh;el.style.transform=`translateY(${(k*-7).toFixed(2)}%) scale(1.12)`}});
 if(ringOn){if(!drag){idle++;if(idle>420){idle=0;go(cur+1)}}rot+=(target-rot)*.08;ring.style.transform=`translateZ(${-RR}px) rotateX(-4deg) rotateY(${rot}deg)`}
 if(seen&&!paused){const k=Math.min(1,(now-st)/dur);bars[si].style.width=k*100+'%';if(k>=1)show(si+1)}else if(paused||!seen){st+=16}
+flavFrame(y,vh);
 requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 }

@@ -9,6 +9,8 @@ Designed and built by The White Chalk Media.
 ## What is on the site
 
 - Full-screen opening film of a latte being poured, with animated CAFE 56 title and a scrolling ticker
+- "Pick your flavour": swipe (or use the arrows, dots or list) and the whole scene recolours around a hero drink, with a giant word behind it and ingredients floating around it
+- Kinetic type section ("Good things go into every cup") with outlined scrolling text
 - "Today at 56": a tap-through story viewer with photos and video
 - "Three rituals": the matcha whisk, the coffee pour and the cheesecake being cut, all playing
 - "Scroll to slice": a pinned scene where scrolling cuts the matcha Basque cheesecake frame by frame
