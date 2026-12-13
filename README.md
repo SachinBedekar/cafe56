@@ -19,8 +19,7 @@ Designed and built by The White Chalk Media.
 
 ### Video behaviour
 
-- On a computer with a mouse, every video waits on its first frame and plays while the pointer is over it.
-- On phones and tablets (no hover), videos play while they are on screen, and a tap on a reel clip pauses or plays it.
+Every video plays by itself, muted and looping, starting with the opening banner: the latte film, the three reel clips, the matcha bar background and the video slides in "Today at 56". Each one plays while it is on screen and pauses when scrolled away, to save battery on phones. Hovering a clip zooms it slightly, and tapping a reel clip pauses or resumes it.
 
 ## Files
 
