@@ -4,6 +4,15 @@ Concept website for **Cafe 56**, an independent bakery and matcha bar at 56 Cols
 
 Designed and built by The White Chalk Media.
 
+## Two design directions
+
+| Version | Folder | Live link (once Pages is on) |
+|---|---|---|
+| Cinematic (dark plum, full-screen video) | `/` | https://sachinbedekar.github.io/cafe56/ |
+| Steps edition (light cream, story viewer, phone bottom bar) | `/steps/` | https://sachinbedekar.github.io/cafe56/steps/ |
+
+Both share the photos in `img/` and the clips in `vid/`.
+
 ## What is on the site
 
 - Full-screen latte film in the opening scene
@@ -24,7 +33,8 @@ Every video plays by itself, muted and looping, starting with the opening banner
 ## Files
 
 ```
-index.html     the whole site (HTML, CSS and JavaScript in one file)
+index.html        cinematic version (HTML, CSS and JavaScript in one file)
+steps/index.html  Steps edition
 img/           product, interior and location photos
 vid/           video clips and their poster frames
 ```
